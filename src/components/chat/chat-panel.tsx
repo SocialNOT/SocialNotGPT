@@ -7,7 +7,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ChatMessage, type Message } from './chat-message';
 import { generateChatResponse } from '@/lib/actions';
-import { Card } from '@/components/ui/card';
+import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Sheet,
   SheetContent,
@@ -18,6 +18,7 @@ import {
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ImageGenerationPanel } from '../image-generation/image-generation-panel';
 import { CreativeToolPanel } from '../creative-tool/creative-tool-panel';
+import { WelcomeScreen } from './welcome-screen';
 
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -101,71 +102,30 @@ export function ChatPanel() {
 
   return (
     <Card className="flex flex-col h-full border-0 rounded-lg shadow-none">
+      <CardHeader className="md:hidden">
+        <CardTitle className="text-lg">Chat</CardTitle>
+      </CardHeader>
       <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
-        <div className="space-y-4 pb-24 md:pb-0">
-          {messages.length === 0 && (
-            <div className="text-center text-muted-foreground p-8">
-              <p className="font-headline text-lg mb-2">
-                Welcome to OpenSourceAI Chat
-              </p>
-              <p className="text-sm">
-                Start a conversation by typing a message below.
-              </p>
-            </div>
+        <div className="space-y-4 h-full">
+          {messages.length === 0 ? (
+            <WelcomeScreen />
+          ) : (
+            messages.map((message) => (
+              <ChatMessage key={message.id} message={message} />
+            ))
           )}
-          {messages.map((message) => (
-            <ChatMessage key={message.id} message={message} />
-          ))}
         </div>
       </ScrollArea>
       <div className="p-4 border-t">
-        <form onSubmit={handleSubmit} className="flex items-start space-x-2">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="md:hidden flex-shrink-0"
-              >
-                <Plus className="h-5 w-5" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="bottom" className="h-[85%] flex flex-col">
-              <SheetHeader className="text-left">
-                <SheetTitle>Creative Tools</SheetTitle>
-              </SheetHeader>
-              <Tabs
-                defaultValue="canvas"
-                className="flex-grow flex flex-col overflow-hidden"
-              >
-                <TabsList className="grid w-full grid-cols-2">
-                  <TabsTrigger value="canvas">
-                    <ImageIcon className="h-4 w-4 mr-2" /> Canvas
-                  </TabsTrigger>
-                  <TabsTrigger value="agent">
-                    <Bot className="h-4 w-4 mr-2" /> Agent
-                  </TabsTrigger>
-                </TabsList>
-                <TabsContent
-                  value="canvas"
-                  className="flex-grow overflow-auto mt-2"
-                >
-                  <ImageGenerationPanel />
-                </TabsContent>
-                <TabsContent
-                  value="agent"
-                  className="flex-grow overflow-auto mt-2"
-                >
-                  <CreativeToolPanel />
-                </TabsContent>
-              </Tabs>
-            </SheetContent>
-          </Sheet>
+        <form
+          onSubmit={handleSubmit}
+          className="relative flex items-start gap-2"
+        >
           <Textarea
             value={input}
             onChange={handleInputChange}
             placeholder="Type your message here..."
-            className="flex-grow resize-none"
+            className="flex-grow resize-none pr-20"
             rows={1}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -175,14 +135,54 @@ export function ChatPanel() {
             }}
             disabled={isLoading}
           />
-          <Button
-            type="submit"
-            size="icon"
-            disabled={isLoading || !input.trim()}
-          >
-            <Send className="h-4 w-4" />
-            <span className="sr-only">Send</span>
-          </Button>
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="flex-shrink-0">
+                  <Plus className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="bottom" className="h-[85%] flex flex-col">
+                <SheetHeader className="text-left">
+                  <SheetTitle>Creative Tools</SheetTitle>
+                </SheetHeader>
+                <Tabs
+                  defaultValue="canvas"
+                  className="flex-grow flex flex-col overflow-hidden"
+                >
+                  <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="canvas">
+                      <ImageIcon className="h-4 w-4 mr-2" /> Canvas
+                    </TabsTrigger>
+                    <TabsTrigger value="agent">
+                      <Bot className="h-4 w-4 mr-2" /> Agent
+                    </TabsTrigger>
+                  </TabsList>
+                  <TabsContent
+                    value="canvas"
+                    className="flex-grow overflow-auto mt-2"
+                  >
+                    <ImageGenerationPanel />
+                  </TabsContent>
+                  <TabsContent
+                    value="agent"
+                    className="flex-grow overflow-auto mt-2"
+                  >
+                    <CreativeToolPanel />
+                  </TabsContent>
+                </Tabs>
+              </SheetContent>
+            </Sheet>
+            <Button
+              type="submit"
+              size="icon"
+              disabled={isLoading || !input.trim()}
+              className="flex-shrink-0"
+            >
+              <Send className="h-4 w-4" />
+              <span className="sr-only">Send</span>
+            </Button>
+          </div>
         </form>
       </div>
     </Card>
