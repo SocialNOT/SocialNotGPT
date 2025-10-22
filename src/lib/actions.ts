@@ -9,7 +9,7 @@ import {
   GenerateImagePromptInput,
 } from "@/ai/flows/generate-image-prompt-from-topic";
 import {
-  suggestImageStyle,
+  suggestImageStyle as suggestImageStyleFlow,
   SuggestImageStyleInput,
 } from "@/ai/flows/suggest-image-style";
 
@@ -46,5 +46,5 @@ export async function generateImagePromptFromTopic(input: GenerateImagePromptInp
  * This is a server action that calls the underlying Genkit flow.
  */
 export async function suggestImageStyle(input: SuggestImageStyleInput) {
-  return await suggestImageStyle(input);
+  return await suggestImageStyleFlow(input);
 }
