@@ -89,7 +89,7 @@ export function ImageGenerationPanel() {
   return (
     <Card className="flex flex-col h-full overflow-hidden">
       <CardHeader>
-        <CardTitle>Image Generation</CardTitle>
+        <CardTitle>Canvas</CardTitle>
       </CardHeader>
       <CardContent className="space-y-2 flex-grow flex flex-col overflow-hidden">
         <div className="space-y-1">
