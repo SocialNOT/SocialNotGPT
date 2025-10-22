@@ -1,3 +1,28 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "1",
+      "description": "A futuristic city skyline at dusk, with flying vehicles and neon lights, in the style of Cyberpunk",
+      "imageUrl": "https://images.unsplash.com/photo-1535021131637-96f0c931f5d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjEwNTAyOTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "futuristic city"
+    },
+    {
+      "id": "2",
+      "description": "A portrait of a warrior queen with intricate armor and a determined expression, in the style of Fantasy Art",
+      "imageUrl": "https://images.unsplash.com/photo-1745957014356-a1e867ea303b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmFudGFzeSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTA3NTg5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "fantasy portrait"
+    },
+    {
+      "id": "3",
+      "description": "A tranquil Japanese garden with a koi pond and cherry blossoms, in the style of Anime",
+      "imageUrl": "https://images.unsplash.com/photo-1596743343697-bd2c1e5a8c81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbmltZSUyMGdhcmRlbnxlbnwwfHx8fDE3NjExMzk1Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anime garden"
+    },
+    {
+      "id": "4",
+      "description": "An astronaut floating in space, looking at a distant colorful nebula, in the style of Photorealistic",
+      "imageUrl": "https://images.unsplash.com/photo-1602212096437-d0af1ce0553e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhc3Ryb25hdXQlMjBzcGFjZXxlbnwwfHx8fDE3NjExMzcwOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "astronaut space"
+    }
+  ]
 }

@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/suggest-image-style.ts';
+import '@/ai/flows/generate-image-based-on-description.ts';
+import '@/ai/flows/generate-image-prompt-from-topic.ts';
