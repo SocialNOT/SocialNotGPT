@@ -7,7 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChatMessage, type Message } from "./chat-message";
 import { generateChatResponse } from "@/lib/actions";
-import { CardHeader, CardTitle } from "../ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -88,12 +88,12 @@ export function ChatPanel() {
   };
 
   return (
-    <div className="flex flex-col h-full border rounded-lg">
+    <Card className="flex flex-col h-full border-0 md:border rounded-lg shadow-none md:shadow-sm">
       <CardHeader>
         <CardTitle className="text-xl">Chat</CardTitle>
       </CardHeader>
       <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
-        <div className="space-y-4">
+        <div className="space-y-4 pb-24 md:pb-0">
           {messages.length === 0 && (
             <div className="text-center text-muted-foreground p-8">
               <p className="font-headline text-lg mb-2">Welcome to OpenSourceAI Chat</p>
@@ -105,29 +105,31 @@ export function ChatPanel() {
           ))}
         </div>
       </ScrollArea>
-      <form
-        onSubmit={handleSubmit}
-        className="flex items-start space-x-2 p-4 border-t"
-      >
-        <Textarea
-          value={input}
-          onChange={handleInputChange}
-          placeholder="Type your message here..."
-          className="flex-grow resize-none"
-          rows={1}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && !e.shiftKey) {
-              e.preventDefault();
-              handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
-            }
-          }}
-          disabled={isLoading}
-        />
-        <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
-          <Send className="h-4 w-4" />
-          <span className="sr-only">Send</span>
-        </Button>
-      </form>
-    </div>
+      <div className="p-4 border-t">
+        <form
+            onSubmit={handleSubmit}
+            className="flex items-start space-x-2"
+        >
+            <Textarea
+            value={input}
+            onChange={handleInputChange}
+            placeholder="Type your message here..."
+            className="flex-grow resize-none"
+            rows={1}
+            onKeyDown={(e) => {
+                if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSubmit(e as unknown as React.FormEvent<HTMLFormElement>);
+                }
+            }}
+            disabled={isLoading}
+            />
+            <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+            <Send className="h-4 w-4" />
+            <span className="sr-only">Send</span>
+            </Button>
+        </form>
+      </div>
+    </Card>
   );
 }
