@@ -10,18 +10,19 @@ const AnimatedHeader: React.FC = () => {
   useEffect(() => {
     if (!mountRef.current) return;
 
+    const currentMount = mountRef.current;
+
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(
       75,
-      window.innerWidth / 384, // Aspect ratio height is fixed at 384px (h-96)
+      currentMount.clientWidth / currentMount.clientHeight,
       0.1,
       1000
     );
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, 384);
-    mountRef.current.appendChild(renderer.domElement);
+    renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+    currentMount.appendChild(renderer.domElement);
 
-    // Sentinel-like object
     const geometry = new THREE.IcosahedronGeometry(1.5, 0);
     const wireframeGeometry = new THREE.WireframeGeometry(geometry);
     const material = new THREE.LineBasicMaterial({
@@ -30,28 +31,25 @@ const AnimatedHeader: React.FC = () => {
     });
     const sentinel = new THREE.LineSegments(wireframeGeometry, material);
     scene.add(sentinel);
-    
-    // Add some particles
+
     const particleCount = 500;
     const particles = new THREE.BufferGeometry();
     const positions = new Float32Array(particleCount * 3);
 
     for (let i = 0; i < particleCount * 3; i++) {
-        positions[i] = (Math.random() - 0.5) * 10;
+      positions[i] = (Math.random() - 0.5) * 10;
     }
 
-    particles.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    particles.setAttribute("position", new THREE.BufferAttribute(positions, 3));
     const particleMaterial = new THREE.PointsMaterial({
-        color: 0xa020f0, // Electric Purple
-        size: 0.02
+      color: 0xa020f0, // Electric Purple
+      size: 0.02,
     });
     const particleSystem = new THREE.Points(particles, particleMaterial);
     scene.add(particleSystem);
 
-
     camera.position.z = 5;
 
-    // Animation with GSAP
     gsap.to(sentinel.rotation, {
       duration: 20,
       x: Math.PI * 2,
@@ -61,23 +59,22 @@ const AnimatedHeader: React.FC = () => {
     });
 
     gsap.to(camera.position, {
-        duration: 5,
-        z: 3.5,
-        ease: "power2.inOut",
+      duration: 5,
+      z: 3.5,
+      ease: "power2.inOut",
     });
 
     let mouseX = 0;
     let mouseY = 0;
     const handleMouseMove = (event: MouseEvent) => {
-        mouseX = (event.clientX / window.innerWidth) * 2 - 1;
-        mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
-    }
-    document.addEventListener('mousemove', handleMouseMove);
+      mouseX = (event.clientX / window.innerWidth) * 2 - 1;
+      mouseY = -(event.clientY / window.innerHeight) * 2 + 1;
+    };
+    document.addEventListener("mousemove", handleMouseMove);
 
     const animate = () => {
       requestAnimationFrame(animate);
-      
-      // Parallax effect
+
       camera.position.x += (mouseX * 0.5 - camera.position.x) * 0.02;
       camera.position.y += (mouseY * 0.5 - camera.position.y) * 0.02;
       camera.lookAt(scene.position);
@@ -90,21 +87,23 @@ const AnimatedHeader: React.FC = () => {
     animate();
 
     const handleResize = () => {
-      camera.aspect = window.innerWidth / 384;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, 384);
+        if (currentMount) {
+            camera.aspect = currentMount.clientWidth / currentMount.clientHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(currentMount.clientWidth, currentMount.clientHeight);
+        }
     };
 
     window.addEventListener("resize", handleResize);
 
     return () => {
-      mountRef.current?.removeChild(renderer.domElement);
+      currentMount?.removeChild(renderer.domElement);
       window.removeEventListener("resize", handleResize);
-      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener("mousemove", handleMouseMove);
     };
   }, []);
 
-  return <div ref={mountRef} className="w-full h-96" />;
+  return <div ref={mountRef} className="w-full h-32" />;
 };
 
 export default AnimatedHeader;

@@ -4,11 +4,13 @@ import { Suspense } from "react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen">
-      <Suspense fallback={<div className="w-full h-96 bg-background" />}>
-        <AnimatedHeader />
-      </Suspense>
-      <main className="flex-grow">
+    <div className="flex flex-col h-screen overflow-hidden">
+      <header className="flex-shrink-0">
+        <Suspense fallback={<div className="w-full h-32 bg-background" />}>
+          <AnimatedHeader />
+        </Suspense>
+      </header>
+      <main className="flex-grow overflow-hidden">
         <MainLayout />
       </main>
     </div>

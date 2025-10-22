@@ -36,32 +36,25 @@ export function CreativeToolPanel() {
   };
 
   return (
-    <div className="w-full max-w-3xl mx-auto space-y-8">
-      <div className="text-center">
-        <h2 className="text-3xl font-headline font-bold">Creative Control</h2>
-        <p className="text-muted-foreground mt-2">
-          Generate detailed image prompts from a simple topic or keyword.
-        </p>
-      </div>
-
-      <Card className="animate-in fade-in-0 slide-in-from-bottom-4 duration-500">
+      <Card className="flex flex-col h-full">
         <CardHeader>
-          <CardTitle>Prompt Generator</CardTitle>
-          <CardDescription>Enter a topic and let AI craft the perfect prompt for you.</CardDescription>
+          <CardTitle>Creative Control</CardTitle>
+          <CardDescription className="text-xs">Generate detailed image prompts from a simple topic or keyword.</CardDescription>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="topic-input">Topic or Keywords</Label>
+        <CardContent className="flex flex-col flex-grow space-y-2">
+          <form onSubmit={handleSubmit} className="space-y-2">
+            <div className="space-y-1">
+              <Label htmlFor="topic-input" className="text-xs">Topic or Keywords</Label>
               <Input
                 id="topic-input"
                 value={topic}
                 onChange={(e) => setTopic(e.target.value)}
-                placeholder="e.g., 'a serene forest at dawn'"
+                placeholder="e.g., 'a serene forest'"
                 disabled={isPending}
+                className="h-8 text-xs"
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isPending || !topic.trim()}>
+            <Button type="submit" size="sm" className="w-full" disabled={isPending || !topic.trim()}>
               {isPending ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (
@@ -70,23 +63,18 @@ export function CreativeToolPanel() {
               Generate Prompt
             </Button>
           </form>
+
+          {generatedPrompt && (
+              <div className="space-y-1 flex-grow flex flex-col">
+                <Label className="text-xs">Generated Prompt</Label>
+                <Textarea
+                readOnly
+                value={generatedPrompt}
+                className="h-full font-code bg-secondary text-xs flex-grow"
+                />
+              </div>
+          )}
         </CardContent>
       </Card>
-
-      {generatedPrompt && (
-        <Card className="animate-in fade-in-0 duration-500">
-          <CardHeader>
-            <CardTitle>Generated Prompt</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <Textarea
-              readOnly
-              value={generatedPrompt}
-              className="h-48 font-code bg-secondary"
-            />
-          </CardContent>
-        </Card>
-      )}
-    </div>
   );
 }

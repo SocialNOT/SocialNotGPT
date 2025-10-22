@@ -20,15 +20,15 @@ export function ImageGallery({ images }: ImageGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="text-center text-muted-foreground p-8 border-2 border-dashed rounded-lg">
-        <p>Your generated images will appear here.</p>
+      <div className="text-center text-muted-foreground p-4 border-2 border-dashed rounded-lg">
+        <p className="text-xs">Your generated images will appear here.</p>
       </div>
     );
   }
 
   return (
     <>
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
         {images.map((image) => (
           <Card
             key={image.id}
@@ -38,12 +38,12 @@ export function ImageGallery({ images }: ImageGalleryProps) {
             <Image
               src={image.url}
               alt={image.prompt}
-              width={300}
-              height={300}
+              width={150}
+              height={150}
               className="object-cover w-full h-full aspect-square group-hover:scale-105 transition-transform duration-300"
             />
             <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-              <p className="text-white text-xs p-2 text-center line-clamp-3">
+              <p className="text-white text-[10px] p-1 text-center line-clamp-3">
                 {image.prompt}
               </p>
             </div>

@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { ChatMessage, type Message } from "./chat-message";
 import { generateChatResponse } from "@/lib/actions";
+import { CardHeader, CardTitle } from "../ui/card";
 
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -87,13 +88,16 @@ export function ChatPanel() {
   };
 
   return (
-    <div className="flex flex-col h-full max-h-[70svh] w-full max-w-3xl mx-auto">
-      <ScrollArea className="flex-grow p-4 border rounded-lg" ref={scrollAreaRef}>
+    <div className="flex flex-col h-full border rounded-lg">
+      <CardHeader>
+        <CardTitle className="text-xl">Chat</CardTitle>
+      </CardHeader>
+      <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
         <div className="space-y-4">
           {messages.length === 0 && (
             <div className="text-center text-muted-foreground p-8">
-              <p className="font-headline text-xl mb-2">Welcome to OpenSourceAI Chat</p>
-              <p>Start a conversation by typing a message below.</p>
+              <p className="font-headline text-lg mb-2">Welcome to OpenSourceAI Chat</p>
+              <p className="text-sm">Start a conversation by typing a message below.</p>
             </div>
           )}
           {messages.map((message) => (
