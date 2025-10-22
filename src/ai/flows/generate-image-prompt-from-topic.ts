@@ -47,7 +47,23 @@ const generateImagePromptFlow = ai.defineFlow(
     outputSchema: GenerateImagePromptOutputSchema,
   },
   async input => {
-    const {output} = await prompt(input);
-    return output!;
+    const llmResponse = await ai.generate({
+      model: 'googleai/gemini-1.5-flash',
+      prompt: `You are an AI prompt engineer specializing in creating detailed and evocative image prompts for AI image generation models like DALL-E, Midjourney and Imagen.
+
+  Given a topic or keywords, your task is to generate a comprehensive and creative image prompt that will guide the AI model to produce a high-quality and visually appealing image.
+
+  Consider various aspects such as subject matter, artistic style, lighting, composition, color palettes, and any additional details that could enhance the image.
+
+  Please provide a prompt that is specific, imaginative, and tailored to the capabilities of AI image generation.
+
+  Topic/Keywords: ${input.topic}
+  `,
+      output: {
+        schema: GenerateImagePromptOutputSchema,
+      },
+    });
+
+    return llmResponse.output()!;
   }
 );
