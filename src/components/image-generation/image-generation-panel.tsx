@@ -4,7 +4,7 @@ import React, { useState, useTransition } from "react";
 import { Wand2, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { generateImage, suggestImageStyle } from "@/lib/actions";
@@ -87,38 +87,45 @@ export function ImageGenerationPanel() {
   };
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden border-0 shadow-none bg-transparent p-0">
-      <CardContent className="space-y-2 flex-grow flex flex-col overflow-hidden p-0">
-        <div className="space-y-1">
-          <Label htmlFor="prompt-textarea" className="text-xs">Prompt</Label>
+    <Card className="flex flex-col h-full overflow-hidden border-0 shadow-none bg-transparent">
+        <CardHeader>
+            <CardTitle>Canvas - Image Generation</CardTitle>
+            <CardDescription className="text-xs">
+                Create stunning visuals from text prompts using AI.
+            </CardDescription>
+        </CardHeader>
+      <CardContent className="space-y-4 flex-grow flex flex-col overflow-hidden">
+        <div className="space-y-2">
+          <Label htmlFor="prompt-textarea" className="text-sm">Prompt</Label>
           <Textarea
             id="prompt-textarea"
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g., 'A majestic lion...'"
-            className="text-xs h-16 bg-background/50"
+            className="text-sm h-20 bg-background/50"
             disabled={isGenerating}
           />
         </div>
-        <div className="space-y-1">
-          <Label htmlFor="style-select" className="text-xs">Style</Label>
+        <div className="space-y-2">
+          <Label htmlFor="style-select" className="text-sm">Style</Label>
           <div className="flex gap-2">
             <Select value={style} onValueChange={setStyle} disabled={isGenerating || isSuggesting}>
-              <SelectTrigger id="style-select" className="h-8 text-xs bg-background/50">
+              <SelectTrigger id="style-select" className="text-sm bg-background/50">
                 <SelectValue placeholder="Select a style" />
               </SelectTrigger>
               <SelectContent>
                 {stylePresets.map((s) => (
-                  <SelectItem key={s} value={s} className="text-xs">{s}</SelectItem>
+                  <SelectItem key={s} value={s} className="text-sm">{s}</SelectItem>
                 ))}
               </SelectContent>
             </Select>
-            <Button variant="outline" size="sm" onClick={handleSuggestStyle} disabled={isGenerating || isSuggesting || !prompt.trim()}>
+            <Button variant="outline" size="icon" onClick={handleSuggestStyle} disabled={isGenerating || isSuggesting || !prompt.trim()}>
               {isSuggesting ? <Loader2 className="h-4 w-4 animate-spin"/> : <Sparkles className="h-4 w-4"/>}
+              <span className="sr-only">Suggest Style</span>
             </Button>
           </div>
         </div>
-        <Button size="sm" onClick={handleGenerate} className="w-full" disabled={isGenerating || !prompt.trim()}>
+        <Button onClick={handleGenerate} className="w-full" disabled={isGenerating || !prompt.trim()}>
           {isGenerating ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (
@@ -126,11 +133,11 @@ export function ImageGenerationPanel() {
           )}
           Generate
         </Button>
-        <Separator className="my-2"/>
-        <div className="space-y-1 flex-grow flex flex-col overflow-hidden">
-            <Label className="text-xs">Gallery</Label>
+        <Separator className="my-4"/>
+        <div className="space-y-2 flex-grow flex flex-col overflow-hidden">
+            <Label className="text-sm">Gallery</Label>
             {isGenerating && (
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 animate-pulse">
                     <Card className="aspect-square bg-muted flex items-center justify-center">
                         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground"/>
                     </Card>

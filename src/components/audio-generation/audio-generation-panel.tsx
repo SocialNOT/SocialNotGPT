@@ -46,35 +46,35 @@ export function AudioGenerationPanel() {
   return (
     <Card className="flex flex-col h-full border-0 shadow-none bg-transparent">
       <CardHeader>
-        <CardTitle>Audio</CardTitle>
+        <CardTitle>Audio Generation</CardTitle>
         <CardDescription className="text-xs">Convert text into high-quality speech with different voices.</CardDescription>
       </CardHeader>
-      <CardContent className="flex flex-col flex-grow space-y-2">
-        <div className="space-y-1">
-          <Label htmlFor="text-input" className="text-xs">Text</Label>
+      <CardContent className="flex flex-col flex-grow space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="text-input" className="text-sm">Text</Label>
           <Textarea
             id="text-input"
             value={text}
             onChange={(e) => setText(e.target.value)}
             placeholder="Enter text to convert to speech..."
-            className="text-xs h-24"
+            className="text-sm h-32"
             disabled={isGenerating}
           />
         </div>
-        <div className="space-y-1">
-          <Label htmlFor="voice-select" className="text-xs">Voice</Label>
+        <div className="space-y-2">
+          <Label htmlFor="voice-select" className="text-sm">Voice</Label>
           <Select value={voice} onValueChange={setVoice} disabled={isGenerating}>
-            <SelectTrigger id="voice-select" className="h-8 text-xs">
+            <SelectTrigger id="voice-select" className="text-sm">
               <SelectValue placeholder="Select a voice" />
             </SelectTrigger>
             <SelectContent>
               {voicePresets.map((v) => (
-                <SelectItem key={v.id} value={v.id} className="text-xs">{v.name}</SelectItem>
+                <SelectItem key={v.id} value={v.id} className="text-sm">{v.name}</SelectItem>
               ))}
             </SelectContent>
           </Select>
         </div>
-        <Button size="sm" onClick={handleGenerate} className="w-full" disabled={isGenerating || !text.trim()}>
+        <Button onClick={handleGenerate} className="w-full" disabled={isGenerating || !text.trim()}>
           {isGenerating ? (
             <Loader2 className="mr-2 h-4 w-4 animate-spin" />
           ) : (

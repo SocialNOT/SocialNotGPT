@@ -38,10 +38,10 @@ export default function RootLayout({
       <body
         className={cn(
           "font-body antialiased",
-          "bg-background text-foreground"
+          "bg-background text-foreground h-screen overflow-hidden"
         )}
       >
-        <main className="min-h-screen">
+        <main className="h-full">
           {children}
         </main>
         <Toaster />
