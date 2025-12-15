@@ -1,23 +1,22 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Plus, Wand2 } from 'lucide-react';
+import { Send, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ChatMessage, type Message } from './chat-message';
 import { generateChatResponse } from '@/lib/actions';
 import { Card } from '@/components/ui/card';
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
 import { WelcomeScreen } from './welcome-screen';
+import {
+  Drawer,
+  DrawerContent,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from '@/components/ui/drawer';
 import { CreationStation } from '../creation-station/creation-station';
-
 
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -99,7 +98,7 @@ export function ChatPanel() {
   };
 
   return (
-    <Card className="flex flex-col h-full border-0 rounded-lg shadow-none bg-transparent">
+    <Card className="flex flex-col h-full border-0 rounded-none shadow-none bg-transparent">
       <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
         <div className="space-y-4 h-full">
           {messages.length === 0 ? (
@@ -111,29 +110,16 @@ export function ChatPanel() {
           )}
         </div>
       </ScrollArea>
-      <div className="p-4 border-t">
+      <div className="p-4 border-t bg-background">
         <form
           onSubmit={handleSubmit}
           className="relative flex items-start gap-2"
         >
-          <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="flex-shrink-0 md:hidden">
-                    <Wand2 className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="bottom" className="h-[85%] flex flex-col p-2">
-                <SheetHeader className="text-left p-4">
-                  <SheetTitle>Creative Tools</SheetTitle>
-                </SheetHeader>
-                <CreationStation />
-              </SheetContent>
-            </Sheet>
           <Textarea
             value={input}
             onChange={handleInputChange}
             placeholder="Type your message here..."
-            className="flex-grow resize-none pr-12"
+            className="flex-grow resize-none pr-20"
             rows={1}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -144,6 +130,23 @@ export function ChatPanel() {
             disabled={isLoading}
           />
           <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
+            <Drawer>
+              <DrawerTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="flex-shrink-0"
+                >
+                  <Wand2 className="h-5 w-5" />
+                </Button>
+              </DrawerTrigger>
+              <DrawerContent className="h-[85%] flex flex-col p-2">
+                <DrawerHeader className="text-left p-4">
+                  <DrawerTitle>Creative Tools</DrawerTitle>
+                </DrawerHeader>
+                <CreationStation />
+              </DrawerContent>
+            </Drawer>
             <Button
               type="submit"
               size="icon"
