@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatedHeader } from "@/components/animated-header";
+import AnimatedHeader from "@/components/animated-header";
 import { BentoGrid, BentoItem } from "@/components/bento-grid";
 import { ChatPanel } from "@/components/chat/chat-panel";
 import { CreativeToolPanel } from "@/components/creative-tool/creative-tool-panel";
