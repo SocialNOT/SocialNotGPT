@@ -20,7 +20,7 @@ export function AppShell() {
   const ActiveComponent = NAV_ITEMS.find((item) => item.id === activeTab)?.component;
 
   return (
-    <div className="flex h-full w-full bg-background">
+    <div className="flex h-screen w-full bg-background">
       {/* Sidebar for Desktop */}
       <nav className="hidden md:flex flex-col items-center gap-4 p-4 border-r">
         <div className="p-2 rounded-lg bg-primary text-primary-foreground mb-4">
@@ -47,7 +47,7 @@ export function AppShell() {
       </main>
 
       {/* Bottom Nav for Mobile */}
-      <nav className="md:hidden flex justify-around items-center p-2 border-t bg-background">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 flex justify-around items-center p-2 border-t bg-background z-10">
         {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
@@ -56,7 +56,7 @@ export function AppShell() {
               "flex flex-col items-center gap-1 p-2 rounded-lg text-xs transition-colors w-20",
               activeTab === item.id
                 ? "text-primary"
-                : "text-muted-foreground hover:bg-accent/50"
+                : "text-muted-foreground hover:text-primary"
             )}
           >
             <item.icon className="h-5 w-5" />
