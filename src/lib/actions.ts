@@ -12,6 +12,10 @@ import {
   suggestImageStyle as suggestImageStyleFlow,
   SuggestImageStyleInput,
 } from "@/ai/flows/suggest-image-style";
+import {
+  generateAudioFromText,
+  GenerateAudioFromTextInput,
+} from "@/ai/flows/generate-audio-from-text";
 
 /**
  * Generates an image based on a description.
@@ -47,4 +51,12 @@ export async function generateImagePromptFromTopic(input: GenerateImagePromptInp
  */
 export async function suggestImageStyle(input: SuggestImageStyleInput) {
   return await suggestImageStyleFlow(input);
+}
+
+/**
+ * Generates audio from text.
+ * This is a server action that calls the underlying Genkit flow.
+ */
+export async function generateAudio(input: GenerateAudioFromTextInput) {
+  return await generateAudioFromText(input);
 }

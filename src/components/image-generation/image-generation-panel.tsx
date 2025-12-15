@@ -4,7 +4,7 @@ import React, { useState, useTransition } from "react";
 import { Wand2, Loader2, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { generateImage, suggestImageStyle } from "@/lib/actions";
@@ -87,7 +87,7 @@ export function ImageGenerationPanel() {
   };
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden">
+    <Card className="flex flex-col h-full overflow-hidden border-0 shadow-none bg-transparent">
       <CardHeader>
         <CardTitle>Canvas</CardTitle>
       </CardHeader>

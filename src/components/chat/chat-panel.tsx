@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, useRef, useEffect } from 'react';
-import { Send, Plus, Bot, Image as ImageIcon } from 'lucide-react';
+import { Send, Plus, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { ChatMessage, type Message } from './chat-message';
 import { generateChatResponse } from '@/lib/actions';
-import { Card, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card } from '@/components/ui/card';
 import {
   Sheet,
   SheetContent,
@@ -15,10 +15,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/ui/sheet';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { ImageGenerationPanel } from '../image-generation/image-generation-panel';
-import { CreativeToolPanel } from '../creative-tool/creative-tool-panel';
 import { WelcomeScreen } from './welcome-screen';
+import { CreationStation } from '../creation-station/creation-station';
+
 
 export function ChatPanel() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -59,7 +58,6 @@ export function ChatPanel() {
     setInput('');
     setIsLoading(true);
 
-    // Add a placeholder for the assistant's message
     const assistantMessageId = (Date.now() + 1).toString();
     const assistantMessagePlaceholder: Message = {
       id: assistantMessageId,
@@ -101,10 +99,7 @@ export function ChatPanel() {
   };
 
   return (
-    <Card className="flex flex-col h-full border-0 rounded-lg shadow-none">
-      <CardHeader className="md:hidden">
-        <CardTitle className="text-lg">Chat</CardTitle>
-      </CardHeader>
+    <Card className="flex flex-col h-full border-0 rounded-lg shadow-none bg-transparent">
       <ScrollArea className="flex-grow p-4" ref={scrollAreaRef}>
         <div className="space-y-4 h-full">
           {messages.length === 0 ? (
@@ -121,11 +116,24 @@ export function ChatPanel() {
           onSubmit={handleSubmit}
           className="relative flex items-start gap-2"
         >
+          <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="flex-shrink-0 md:hidden">
+                    <Wand2 className="h-5 w-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="bottom" className="h-[85%] flex flex-col p-2">
+                <SheetHeader className="text-left p-4">
+                  <SheetTitle>Creative Tools</SheetTitle>
+                </SheetHeader>
+                <CreationStation />
+              </SheetContent>
+            </Sheet>
           <Textarea
             value={input}
             onChange={handleInputChange}
             placeholder="Type your message here..."
-            className="flex-grow resize-none pr-20"
+            className="flex-grow resize-none pr-12"
             rows={1}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {
@@ -135,47 +143,11 @@ export function ChatPanel() {
             }}
             disabled={isLoading}
           />
-          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="flex-shrink-0">
-                  <Plus className="h-5 w-5" />
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="bottom" className="h-[85%] flex flex-col">
-                <SheetHeader className="text-left">
-                  <SheetTitle>Creative Tools</SheetTitle>
-                </SheetHeader>
-                <Tabs
-                  defaultValue="canvas"
-                  className="flex-grow flex flex-col overflow-hidden"
-                >
-                  <TabsList className="grid w-full grid-cols-2">
-                    <TabsTrigger value="canvas">
-                      <ImageIcon className="h-4 w-4 mr-2" /> Canvas
-                    </TabsTrigger>
-                    <TabsTrigger value="agent">
-                      <Bot className="h-4 w-4 mr-2" /> Agent
-                    </TabsTrigger>
-                  </TabsList>
-                  <TabsContent
-                    value="canvas"
-                    className="flex-grow overflow-auto mt-2"
-                  >
-                    <ImageGenerationPanel />
-                  </TabsContent>
-                  <TabsContent
-                    value="agent"
-                    className="flex-grow overflow-auto mt-2"
-                  >
-                    <CreativeToolPanel />
-                  </TabsContent>
-                </Tabs>
-              </SheetContent>
-            </Sheet>
+          <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center">
             <Button
               type="submit"
               size="icon"
+              variant="ghost"
               disabled={isLoading || !input.trim()}
               className="flex-shrink-0"
             >

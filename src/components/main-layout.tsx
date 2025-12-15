@@ -2,8 +2,7 @@
 
 import { Logo } from './icons/logo';
 import { ChatPanel } from './chat/chat-panel';
-import { ImageGenerationPanel } from './image-generation/image-generation-panel';
-import { CreativeToolPanel } from './creative-tool/creative-tool-panel';
+import { CreationStation } from './creation-station/creation-station';
 
 export function MainLayout() {
   return (
@@ -26,8 +25,7 @@ export function MainLayout() {
           <ChatPanel />
         </div>
         <div className="flex flex-col gap-4 overflow-hidden">
-          <CreativeToolPanel />
-          <ImageGenerationPanel />
+          <CreationStation />
         </div>
       </div>
     </div>

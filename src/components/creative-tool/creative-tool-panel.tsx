@@ -36,7 +36,7 @@ export function CreativeToolPanel() {
   };
 
   return (
-      <Card className="flex flex-col h-full">
+      <Card className="flex flex-col h-full border-0 shadow-none bg-transparent">
         <CardHeader>
           <CardTitle>Agent</CardTitle>
           <CardDescription className="text-xs">Generate detailed image prompts from a simple topic or keyword.</CardDescription>
