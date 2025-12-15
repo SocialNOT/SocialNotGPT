@@ -18,7 +18,7 @@ const voicePresets = [
 ];
 
 export function AudioGenerationPanel() {
-  const [text, setText] = useState("Hello, welcome to the world of AI-generated audio!");
+  const [text, setText] = useState("Sometimes, the most social thing you can do is to be alone with your own thoughts.");
   const [voice, setVoice] = useState(voicePresets[0].id);
   const [generatedAudio, setGeneratedAudio] = useState<string | null>(null);
   const [isGenerating, startGenerationTransition] = useTransition();

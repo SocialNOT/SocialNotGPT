@@ -25,7 +25,7 @@ const stylePresets = [
 ];
 
 export function ImageGenerationPanel() {
-  const [prompt, setPrompt] = useState("A majestic lion wearing a crown, sitting on a throne in a futuristic city");
+  const [prompt, setPrompt] = useState("A quiet corner in a library, a single reader engrossed in a book, warm light filtering through a window");
   const [style, setStyle] = useState(stylePresets[0]);
   const [generatedImages, setGeneratedImages] = useState<GeneratedImage[]>(PlaceHolderImages.map(p => ({
       id: p.id,

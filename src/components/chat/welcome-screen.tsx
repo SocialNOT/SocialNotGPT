@@ -27,7 +27,7 @@ export function WelcomeScreen() {
 
   return (
     <div className="flex flex-col items-center justify-center h-full text-center text-muted-foreground p-4">
-      <h2 className="text-2xl font-headline font-bold text-foreground mb-2">Welcome to OpenSourceAI</h2>
+      <h2 className="text-2xl font-headline font-bold text-foreground mb-2">Welcome to SocialNot</h2>
       <p className="mb-8 text-sm">Start a conversation below or explore today's info.</p>
 
       <Tabs defaultValue="today" className="w-full max-w-sm">

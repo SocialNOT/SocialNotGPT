@@ -67,7 +67,7 @@ export function AppShell() {
       <nav className="w-64 border-r bg-secondary/30 flex flex-col p-4">
         <div className="flex items-center gap-2 p-2 mb-4">
           <Logo className="w-8 h-8 text-primary" />
-          <h1 className="text-xl font-headline font-bold">OpenSourceAI</h1>
+          <h1 className="text-xl font-headline font-bold">SocialNot</h1>
         </div>
         <div className="flex flex-col gap-2">
             {navItems.map((item) => (

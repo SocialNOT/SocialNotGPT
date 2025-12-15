@@ -4,8 +4,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
-  title: "OpenSourceAI",
-  description: "An open-source AI playground.",
+  title: "SocialNot",
+  description: "Your anti-social media creative playground.",
 };
 
 export default function RootLayout({

@@ -2,27 +2,27 @@
   "placeholderImages": [
     {
       "id": "1",
-      "description": "A futuristic city skyline at dusk, with flying vehicles and neon lights, in the style of Cyberpunk",
-      "imageUrl": "https://images.unsplash.com/photo-1535021131637-96f0c931f5d2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxmdXR1cmlzdGljJTIwY2l0eXxlbnwwfHx8fDE3NjEwNTAyOTR8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "futuristic city"
+      "description": "A cozy, dimly-lit room with a single person reading a book on a comfortable armchair, rain trickling down the window pane.",
+      "imageUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzb2xpdHVkZXxlbnwwfHx8fDE3NjEzNTY2ODJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "solitude reading"
     },
     {
       "id": "2",
-      "description": "A portrait of a warrior queen with intricate armor and a determined expression, in the style of Fantasy Art",
-      "imageUrl": "https://images.unsplash.com/photo-1745957014356-a1e867ea303b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8ZmFudGFzeSUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MTA3NTg5NHww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "fantasy portrait"
+      "description": "A lone hiker standing on top of a mountain, looking out at a vast, misty valley at sunrise.",
+      "imageUrl": "https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxsb25lJTIwaGlrZXJ8ZW58MHx8fHwxNzYxMzU2NzM3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "lone hiker"
     },
     {
       "id": "3",
-      "description": "A tranquil Japanese garden with a koi pond and cherry blossoms, in the style of Anime",
-      "imageUrl": "https://images.unsplash.com/photo-1596743343697-bd2c1e5a8c81?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxhbmltZSUyMGdhcmRlbnxlbnwwfHx8fDE3NjExMzk1Mjd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "anime garden"
+      "description": "An empty coffee shop late at night, with only the barista visible, cleaning up behind the counter.",
+      "imageUrl": "https://images.unsplash.com/photo-1497935586351-b67a49e012bf?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxlbXB0eSUyMGNvZmZlZSUyMHNob3B8ZW58MHx8fHwxNzYxMzU2NzgyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "empty cafe"
     },
     {
       "id": "4",
-      "description": "An astronaut floating in space, looking at a distant colorful nebula, in the style of Photorealistic",
-      "imageUrl": "https://images.unsplash.com/photo-1602212096437-d0af1ce0553e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxhc3Ryb25hdXQlMjBzcGFjZXxlbnwwfHx8fDE3NjExMzcwOTd8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "astronaut space"
+      "description": "A close-up of a person's hands carefully tending to a small plant on a city apartment balcony.",
+      "imageUrl": "https://images.unsplash.com/photo-1497990571654-77aa8ec36038?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwbGFudGluZyUyMGJhbGNvbnl8ZW58MHx8fHwxNzYxMzU2OTUwfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "balcony garden"
     }
   ]
 }
