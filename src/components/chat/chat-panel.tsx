@@ -110,7 +110,7 @@ export function ChatPanel() {
           )}
         </div>
       </ScrollArea>
-      <div className="p-4 border-t bg-background">
+      <div className="p-2 border-t bg-transparent">
         <form
           onSubmit={handleSubmit}
           className="relative flex items-start gap-2"
@@ -119,7 +119,7 @@ export function ChatPanel() {
             value={input}
             onChange={handleInputChange}
             placeholder="Type your message here..."
-            className="flex-grow resize-none pr-20"
+            className="flex-grow resize-none pr-20 bg-background/50"
             rows={1}
             onKeyDown={(e) => {
               if (e.key === 'Enter' && !e.shiftKey) {

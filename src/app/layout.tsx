@@ -41,7 +41,9 @@ export default function RootLayout({
           "bg-background text-foreground"
         )}
       >
-        {children}
+        <main className="min-h-screen">
+          {children}
+        </main>
         <Toaster />
       </body>
     </html>

@@ -87,11 +87,8 @@ export function ImageGenerationPanel() {
   };
 
   return (
-    <Card className="flex flex-col h-full overflow-hidden border-0 shadow-none bg-transparent">
-      <CardHeader>
-        <CardTitle>Canvas</CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-2 flex-grow flex flex-col overflow-hidden">
+    <Card className="flex flex-col h-full overflow-hidden border-0 shadow-none bg-transparent p-0">
+      <CardContent className="space-y-2 flex-grow flex flex-col overflow-hidden p-0">
         <div className="space-y-1">
           <Label htmlFor="prompt-textarea" className="text-xs">Prompt</Label>
           <Textarea
@@ -99,7 +96,7 @@ export function ImageGenerationPanel() {
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
             placeholder="e.g., 'A majestic lion...'"
-            className="text-xs h-16"
+            className="text-xs h-16 bg-background/50"
             disabled={isGenerating}
           />
         </div>
@@ -107,7 +104,7 @@ export function ImageGenerationPanel() {
           <Label htmlFor="style-select" className="text-xs">Style</Label>
           <div className="flex gap-2">
             <Select value={style} onValueChange={setStyle} disabled={isGenerating || isSuggesting}>
-              <SelectTrigger id="style-select" className="h-8 text-xs">
+              <SelectTrigger id="style-select" className="h-8 text-xs bg-background/50">
                 <SelectValue placeholder="Select a style" />
               </SelectTrigger>
               <SelectContent>
@@ -133,7 +130,7 @@ export function ImageGenerationPanel() {
         <div className="space-y-1 flex-grow flex flex-col overflow-hidden">
             <Label className="text-xs">Gallery</Label>
             {isGenerating && (
-                <div className="grid grid-cols-4 gap-2">
+                <div className="grid grid-cols-3 gap-2">
                     <Card className="aspect-square bg-muted flex items-center justify-center">
                         <Loader2 className="h-6 w-6 animate-spin text-muted-foreground"/>
                     </Card>

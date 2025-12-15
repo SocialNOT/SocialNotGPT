@@ -20,7 +20,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
 
   if (images.length === 0) {
     return (
-      <div className="text-center text-muted-foreground p-4 border-2 border-dashed rounded-lg">
+      <div className="text-center text-muted-foreground p-4 border-2 border-dashed rounded-lg h-full flex items-center justify-center">
         <p className="text-xs">Your generated images will appear here.</p>
       </div>
     );
@@ -28,7 +28,7 @@ export function ImageGallery({ images }: ImageGalleryProps) {
 
   return (
     <>
-      <div className="grid grid-cols-3 sm:grid-cols-4 gap-2">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
         {images.map((image) => (
           <Card
             key={image.id}

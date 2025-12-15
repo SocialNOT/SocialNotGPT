@@ -103,7 +103,7 @@ const AnimatedHeader: React.FC = () => {
     };
   }, []);
 
-  return <div ref={mountRef} className="w-full h-32" />;
+  return <div ref={mountRef} className="w-full h-full" />;
 };
 
 export default AnimatedHeader;

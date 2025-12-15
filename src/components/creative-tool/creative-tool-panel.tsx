@@ -36,12 +36,8 @@ export function CreativeToolPanel() {
   };
 
   return (
-      <Card className="flex flex-col h-full border-0 shadow-none bg-transparent">
-        <CardHeader>
-          <CardTitle>Agent</CardTitle>
-          <CardDescription className="text-xs">Generate detailed image prompts from a simple topic or keyword.</CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col flex-grow space-y-2">
+      <Card className="flex flex-col h-full border-0 shadow-none bg-transparent p-0">
+        <CardContent className="flex flex-col flex-grow space-y-2 p-0">
           <form onSubmit={handleSubmit} className="space-y-2">
             <div className="space-y-1">
               <Label htmlFor="topic-input" className="text-xs">Topic or Keywords</Label>
@@ -51,7 +47,7 @@ export function CreativeToolPanel() {
                 onChange={(e) => setTopic(e.target.value)}
                 placeholder="e.g., 'a serene forest'"
                 disabled={isPending}
-                className="h-8 text-xs"
+                className="h-8 text-xs bg-background/50"
               />
             </div>
             <Button type="submit" size="sm" className="w-full" disabled={isPending || !topic.trim()}>
@@ -70,7 +66,7 @@ export function CreativeToolPanel() {
                 <Textarea
                 readOnly
                 value={generatedPrompt}
-                className="h-full font-code bg-secondary text-xs flex-grow"
+                className="h-full font-code bg-background/50 text-xs flex-grow"
                 />
               </div>
           )}

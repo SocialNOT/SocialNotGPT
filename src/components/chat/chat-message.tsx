@@ -37,9 +37,9 @@ export function ChatMessage({ message }: ChatMessageProps) {
       )}
       <div
         className={cn(
-          "max-w-md rounded-lg px-4 py-3",
+          "max-w-md rounded-lg px-4 py-3 text-sm",
           isAssistant
-            ? "bg-secondary text-secondary-foreground"
+            ? "bg-muted/50"
             : "bg-primary text-primary-foreground",
           message.isError && "bg-destructive text-destructive-foreground"
         )}
@@ -50,7 +50,7 @@ export function ChatMessage({ message }: ChatMessageProps) {
             <Skeleton className="h-4 w-32" />
           </div>
         ) : (
-          <div className="whitespace-pre-wrap text-sm">
+          <div className="whitespace-pre-wrap">
             {isAssistant ? (
               <StreamableText text={message.content} />
             ) : (
